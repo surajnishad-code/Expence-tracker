@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Antiways</title>
+</head>
+
+<body>
+    <div class="nav">
+
+        <div class="top">
+            <div class="top-1">
+                <img src="assets/accounting.png" alt="">
+                <div>
+                    <h1>Antiways</h1>
+                    <p>Modern Ledger by XYZ</p>
+                </div>
+            </div>
+
+            <div class="top-2">
+                <button class="dash">Dashboard</button>
+                <button class="sett">Settings</button>
+            </div>
+        </div>
+
+        <div class="bot">
+            <button class="add">+ Add Transactions</button>
+        </div>
+    </div>
+
+    <nav class="navbar-2">
+        <h3>Track007</h3>
+        <button class="logout"> <img src="assets/logout.png" class="logimg" alt=""> Log Out </button>
+    </nav>
+
+    <main class="main">
+
+        <div class="hed">
+            <h1>Financial Overview.</h1>
+            <p>Real time tracking System.</p>
+        </div>
+
+        <div class="grids">
+            <div class="box">
+                <img src="assets/bank.png" alt="">
+                <p>Current Balance</p>
+                <h1 id="bal">0</h1>
+            </div>
+            <div class="box">
+                <img src="assets/money-bag.png" alt="">
+                <p>Total Income</p>
+                <h1 id="inc">0</h1>
+            </div>
+            <div class="box">
+                <img src="assets/wallet.png" alt="">
+                <p>Total Expences</p>
+                <h1 id="exp">0</h1>
+            </div>
+            <div class="box">
+                <img src="assets/accounting.png" alt="">
+                <p>Total Transactions</p>
+                <h1 id="transac">0</h1>
+            </div>
+        </div>
+
+        <div class="graphs">
+            <div class="gbox-1">
+                <div>
+                    <h2 class="cfa">Cash Flow Analysis.</h2>
+
+                   <div class="cont">
+                     <div>
+                        <canvas id="myChart"></canvas>
+                    </div>
+
+                   </div>
+                </div>
+            </div>
+
+
+            <div class="gbox gbox-2">
+                <div class="prefer">
+                    <h2>Preferences</h2>
+                </div>
+                <div class="light-btn">
+                    <button onclick="myFunction()" class="tog-btn">Light Mode</button>
+                </div>
+               <div class="all-set">
+                <button class="reset"><img src="assets/delete.png" alt="">Rest All Data</button>
+               </div>
+
+            </div>
+        </div>
+
+        <div class="all-trancs">
+
+            <div class="all-hed">
+                <h2>All Transactions</h2>
+            </div>
+
+            <div class="searches">
+
+                <div class="magni">
+                    <input type="search" class="search" placeholder="Search Transactions...">
+                </div>
+
+                <div class="search-ty">
+                    <select id="srch-ty" class="ty-sr">
+                        <option value="all">All Types</option>
+                        <option value="income">Only Income</option>
+                        <option value="expence">All Types</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="heding">
+                <div class="bix">
+                    <h5>DATE</h5>
+                </div>
+                <div class="bix">
+                    <h5>DISCRIPTION</h5>
+                </div>
+                <div class="bix">
+                    <h5>CATEGORY</h5>
+                </div>
+                <div class="bix">
+                    <h5>AMOUNT</h5>
+                </div>
+                <div class="bix">
+                    <h5>ACTIONS</h5>
+                </div>
+            </div>
+
+
+
+        </div>
+    </main>
+    <div class="form-di">
+        <form class="form">
+
+            <div class="del">
+                <h2>Add Transactions</h2>
+                <h1 class="delete">X</h1>
+            </div>
+
+            <label for="type">Type:</label>
+            <select id="type" name="type" required>
+                <option value="">--Select--</option>
+                <option value="in">Income</option>
+                <option value="us">Expance</option>
+            </select>
+
+            <label for="inpu">Description</label>
+            <input type="text" id="inpu" placeholder="eg: Laundry" required>
+
+            <div>
+                <div>
+                    <label for="amt">Amount:</label>
+                    <input type="number" id="amt" placeholder="0" required>
+
+                </div>
+                <div>
+                    <label for="date">Date:</label>
+                    <input type="date" id="date" class="datee" required>
+                </div>
+            </div>
+
+            <label for="cate">Category:</label>
+            <select name="cate" id="catge" required>
+                <option value="">Select a Category</option>
+                <option value="Food">Food</option>
+                <option value="Travel">Travel</option>
+                <option value="Shoping">Shoping</option>
+                <option value="Fuel">Fuel Charges</option>
+                <option value="Recharge">Recharge & Bill</option>
+                <option value="Entertainment">Entertainment</option>
+            </select>
+
+            <button class="sub">Submit</button>
+        </form>
+    </div>
+
+    <section class="settin hidden">
+        <div class="set-hed">
+            <h2>Settings</h2>
+            <p>Manage your account profile and app formating.</p>
+        </div>
+
+        <div class="details">
+            <div>
+                <h2>Profile Settings</h2>
+            </div>
+
+            <div class="curren">
+               <div class="div-ds">
+                 <label for="username">Username:</label>
+                <input type="text" class="username">
+               </div>
+
+               <div class="div-ds">
+                 <label for="currency">Primary Currency:</label>
+                <select name="currencies" id="wrld-curren">
+                    <option value="rupee">Rupees(₹)</option>
+                    <option value="dollar">Dollar($)</option>
+                    <option value="euro">Euro(€)</option>
+                </select>
+               </div>
+
+            </div>
+
+            <div class="btnn">
+                <button class="set-btn">Change</button>
+            </div>
+        </div>
+    </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
